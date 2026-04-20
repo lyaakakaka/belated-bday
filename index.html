@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: "Comic Sans MS", cursive;
+      background: linear-gradient(to bottom right, #ffb6c1, #ffd6e8, #ffc0cb);
+      overflow: hidden;
+      color: #ff2e7a;
+    }
+
+    h1 {
+      color: #ff2e7a;
+      cursor: pointer;
+      margin-top: 120px;
+      font-size: 28px;
+      text-shadow: 1px 1px white;
+    }
+
+    .cake {
+      width: 80px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #letter, #email, #game {
+      display: none;
+    }
+
+    #email h2 {
+      color: white;
+      background: #ff69b4;
+      display: inline-block;
+      padding: 15px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #letter {
+      font-family: "Georgia", cursive;
+      font-size: 20px;
+      margin: 50px;
+      white-space: pre-line;
+      color: #c2185b;
+    }
+
+    #balloon {
+      font-size: 60px;
+      display: none;
+      animation: float 2s infinite;
+    }
+
+    @keyframes float {
+      0% {transform: translateY(0);}
+      50% {transform: translateY(-20px);}
+      100% {transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<h1 onclick="startGame()">
+  💖 hey click this, i made this for you, noober!!!
+</h1>
+
+<!-- GAME -->
+<div id="game"></div>
+
+<!-- EMAIL -->
+<div id="email">
+  <h2 onclick="openLetter()">📩 read thiiissss pleaseee</h2>
+</div>
+
+<!-- LETTER -->
+<div id="letter"></div>
+
+<!-- BALLOON -->
+<div id="balloon">🎈 werkkkkk 🎈</div>
+
+<script>
+let score = 0;
+
+function startGame() {
+  document.querySelector("h1").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  spawnCake();
+}
+
+function spawnCake() {
+  let cake = document.createElement("img");
+  cake.src = "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif";
+  cake.className = "cake";
+
+  cake.style.top = Math.random() * 70 + "%";
+  cake.style.left = Math.random() * 80 + "%";
+
+  cake.onclick = function () {
+    cake.remove();
+    score++;
+
+    if (score >= 5) {
+      document.getElementById("game").style.display = "none";
+      document.getElementById("email").style.display = "block";
+    } else {
+      spawnCake();
+    }
+  };
+
+  document.getElementById("game").appendChild(cake);
+}
+
+function openLetter() {
+  document.getElementById("email").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+
+  let text =
+`happy belated birthday zul !!
+
+thanks for always being here with me,
+listening to all of my problems,
+paying attention whenever i talk about anything,
+
+i love you, my noober friend!!! 💖`;
+
+  let i = 0;
+
+  function type() {
+    if (i < text.length) {
+      document.getElementById("letter").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 40);
+    } else {
+      document.getElementById("balloon").style.display = "block";
+    }
+  }
+
+  type();
+}
+</script>
+
+</body>
+</html>
